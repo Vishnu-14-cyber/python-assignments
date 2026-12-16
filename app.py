@@ -1,20 +1,28 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
-# 1. Home page
-@app.route("/")
+# GET method - Home page
+@app.route("/", methods=["GET"])
 def home():
-    return "<h1>College FAQ Helper</h1><p>It works</p>"
+    return """
+    <h1>College FAQ Helper</h1>
 
-# 2. About page
-@app.route("/about")
-def about():
-    return "<h1>About College FAQ Helper</h1>"
+    <form action="/submit" method="POST">
+        <label>Enter your name:</label>
+        <input type="text" name="username" required>
+        <button type="submit">Submit</button>
+    </form>
+    """
 
-# 3. Dynamic name
-@app.route("/about/<name>")
-def about_name(name):
-    return f"<h1>Built by {name}</h1>"
+
+# POST method - Receive form data
+@app.route("/submit", methods=["POST"])
+def submit():
+    name = request.form.get("username")
+
+    return f"<h1>Welcome, {name}!</h1>"
+
+
 if __name__ == "__main__":
     app.run(debug=True)
